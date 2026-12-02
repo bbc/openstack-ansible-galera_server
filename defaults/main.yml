@@ -319,7 +319,7 @@ galera_db_setup_host: "{{ openstack_db_setup_host | default(galera_cluster_membe
 galera_db_setup_python_interpreter: >-
   {{
     openstack_db_setup_python_interpreter | default(
-      (galera_db_setup_host == 'localhost') | ternary(ansible_playbook_python, ansible_facts['python']['executable'])
+      (galera_db_setup_host == 'localhost') | ternary(ansible_playbook_python, hostvars[galera_db_setup_host]['ansible_facts']['python']['executable'])
     )
   }}
 
